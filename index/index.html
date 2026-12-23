@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практические задания — Основы алгоритмизации и программирования</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.5;
+  }
+  header {
+    background: #1e3a8a;
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; font-size: 14px; opacity: .85; }
+  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .toolbar input {
+    flex: 1 1 260px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .toolbar button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #1e3a8a;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .toolbar button:hover { background: #2748a8; }
+
+  h2.section-title {
+    margin: 28px 0 12px;
+    font-size: 19px;
+    color: #1e3a8a;
+    border-bottom: 2px solid #dbe3f0;
+    padding-bottom: 6px;
+  }
+
+  .item {
+    background: #fff;
+    border: 1px solid #dbe3f0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .item summary {
+    cursor: pointer;
+    padding: 12px 14px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .item summary::-webkit-details-marker { display: none; }
+  .item summary::before {
+    content: "▸";
+    color: #1e3a8a;
+    flex: 0 0 auto;
+    transition: transform .15s;
+  }
+  .item[open] summary::before { transform: rotate(90deg); }
+  .item .num {
+    color: #1e3a8a;
+    flex: 0 0 auto;
+  }
+  .answer {
+    padding: 0 14px 14px 36px;
+    font-size: 15px;
+  }
+  .answer p { margin: 6px 0; }
+  code, pre {
+    font-family: Consolas, "Courier New", monospace;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 6px;
+  }
+  code { padding: 2px 6px; font-size: 13px; }
+  pre {
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    padding: 24px 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Практические задания</h1>
+  <p>ОП.04 «Основы алгоритмизации и программирования» · 2026/2027</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Поиск по заданиям...">
+    <button id="expandAll">Развернуть все</button>
+    <button id="collapseAll">Свернуть все</button>
+  </div>
+
+  <div id="practice"></div>
+</main>
+
+<footer>Практические задания с решениями на Python · 2026/2027</footer>
+
+<script>
+const practice = [
+  ["Расположите этапы решения задачи в правильном порядке: программирование, постановка задачи, тестирование, разработка алгоритма.",
+`<pre>stages = ["постановка задачи", "разработка алгоритма", "программирование", "тестирование"]
+print(" → ".join(stages))</pre>`],
+
+  ["Укажите, что относится к компилятору, а что к интерпретатору: а) переводит программу целиком; б) выполняет команды поочередно.",
+`<pre>compiler = "а) переводит программу целиком"
+interpreter = "б) выполняет команды поочередно"
+print("Компилятор:", compiler)
+print("Интерпретатор:", interpreter)</pre>`],
+
+  ["Для значений 12, 3.5, 'А', True укажите подходящий простой тип данных.",
+`<pre>for v in [12, 3.5, 'А', True]:
+    print(v, "->", type(v).__name__)</pre>`],
+
+  ["Определите, какие из имен могут быть именами переменных: A1, 2A, Sum, My Value.",
+`<pre>for n in ["A1", "2A", "Sum", "My Value"]:
+    print(n, "->", n.isidentifier())</pre>`],
+
+  ["Запишите оператор присваивания, который увеличивает значение переменной x на 1.",
+`<pre>x = 10
+x += 1
+print(x)  # 11</pre>`],
+
+  ["Вычислите значение выражения: 8 + 2 * 3.",
+`<pre>print(8 + 2 * 3)  # 14</pre>`],
+
+  ["Вычислите значение выражения: (12 - 4) / 2.",
+`<pre>print((12 - 4) / 2)  # 4.0</pre>`],
+
+  ["Запишите условие: число x положительное.",
+`<pre>x = 5
+print(x > 0)  # True</pre>`],
+
+  ["Запишите условие: число x находится в диапазоне от 1 до 10 включительно.",
+`<pre>x = 7
+print(1 <= x <= 10)  # True</pre>`],
+
+  ["Запишите условие: число n четное.",
+`<pre>n = 8
+print(n % 2 == 0)  # True</pre>`],
+
+  ["Определите результат: если x = 7, то при условии x > 5 вывести 'Да', иначе 'Нет'.",
+`<pre>x = 7
+print("Да" if x > 5 else "Нет")  # Да</pre>`],
+
+  ["Составьте краткий алгоритм определения большего из двух чисел a и b.",
+`<pre>a, b = 10, 25
+print(max(a, b))  # 25</pre>`],
+
+  ["Нарисуйте простую блок-схему: ввод числа x - проверка x > 0 - вывод результата.",
+`<pre>x = float(input("Введите x: "))
+if x > 0:
+    print("x положительное")
+else:
+    print("x не положительное")</pre>`],
+
+  ["Для выбора номера дня недели от 1 до 7 укажите, какой оператор удобнее использовать: условный оператор или оператор выбора.",
+`<pre>day = 3
+match day:
+    case 1: print("Понедельник")
+    case 2: print("Вторник")
+    case 3: print("Среда")
+    case 4: print("Четверг")
+    case 5: print("Пятница")
+    case 6: print("Суббота")
+    case 7: print("Воскресенье")
+    case _: print("Неверный день")</pre>`],
+
+  ["Запишите значения, которые примет счетчик i в цикле от 1 до 5.",
+`<pre>for i in range(1, 6):
+    print(i, end=" ")
+# 1 2 3 4 5</pre>`],
+
+  ["Определите, сколько раз выполнится цикл с параметром от 2 до 8 включительно.",
+`<pre>count = sum(1 for i in range(2, 9))
+print(count)  # 7</pre>`],
+
+  ["Запишите последовательность чисел, которую выведет цикл: i от 1 до 4, вывод i * 2.",
+`<pre>for i in range(1, 5):
+    print(i * 2, end=" ")
+# 2 4 6 8</pre>`],
+
+  ["Составьте алгоритм вычисления суммы чисел от 1 до 5.",
+`<pre>s = 0
+for i in range(1, 6):
+    s += i
+print(s)  # 15</pre>`],
+
+  ["Составьте алгоритм вывода трех одинаковых сообщений с помощью цикла.",
+`<pre>for _ in range(3):
+    print("Привет!")</pre>`],
+
+  ["Укажите, какой цикл удобнее, если заранее известно число повторений.",
+`<pre>for i in range(5):
+    print("Повтор", i + 1)</pre>`],
+
+  ["Для массива [4, 7, 2, 9] укажите первый и последний элементы.",
+`<pre>arr = [4, 7, 2, 9]
+print(arr[0], arr[-1])  # 4 9</pre>`],
+
+  ["Для массива [3, 5, 8, 1] найдите сумму элементов.",
+`<pre>arr = [3, 5, 8, 1]
+print(sum(arr))  # 17</pre>`],
+
+  ["Для массива [2, 6, 4, 9, 1] найдите наибольший элемент.",
+`<pre>arr = [2, 6, 4, 9, 1]
+print(max(arr))  # 9</pre>`],
+
+  ["Для массива [5, 2, 5, 3] определите, сколько раз встречается число 5.",
+`<pre>arr = [5, 2, 5, 3]
+print(arr.count(5))  # 2</pre>`],
+
+  ["Запишите индексы элементов массива из 5 элементов, если нумерация начинается с 1.",
+`<pre>print(list(range(1, 6)))  # [1, 2, 3, 4, 5]</pre>`],
+
+  ["В матрице 2×3 укажите количество строк и количество столбцов.",
+`<pre>matrix = [[1, 2, 3], [4, 5, 6]]
+print("Строк:", len(matrix), "Столбцов:", len(matrix[0]))
+# Строк: 2 Столбцов: 3</pre>`],
+
+  ["Для матрицы [[1, 2], [3, 4]] найдите сумму всех элементов.",
+`<pre>matrix = [[1, 2], [3, 4]]
+print(sum(sum(row) for row in matrix))  # 10</pre>`],
+
+  ["Для строки 'PROGRAM' укажите количество символов.",
+`<pre>print(len('PROGRAM'))  # 7</pre>`],
+
+  ["Для строки 'CODE' запишите первый и последний символы.",
+`<pre>s = 'CODE'
+print(s[0], s[-1])  # C E</pre>`],
+
+  ["Из слов 'алго' и 'ритм' составьте одну строку с помощью операции соединения.",
+`<pre>print('алго' + 'ритм')  # алгоритм</pre>`],
+
+  ["Для множеств A={1,2,3} и B={3,4} запишите их объединение.",
+`<pre>A, B = {1, 2, 3}, {3, 4}
+print(A | B)  # {1, 2, 3, 4}</pre>`],
+
+  ["Для множеств A={1,2,3} и B={2,3,4} запишите их пересечение.",
+`<pre>A, B = {1, 2, 3}, {2, 3, 4}
+print(A & B)  # {2, 3}</pre>`],
+
+  ["Приведите пример записи из трех полей для хранения данных о студенте.",
+`<pre>student = {"ФИО": "Иванов И.И.", "Группа": "09.02.07-1", "Средний балл": 4.5}
+print(student)</pre>`],
+
+  ["Укажите, какой вид файла удобнее для чтения данных строго по порядку: последовательного или прямого доступа.",
+`<pre>with open("data.txt", "w") as f:
+    f.write("строка 1\\nстрока 2\\n")
+with open("data.txt", "r") as f:
+    for line in f:
+        print(line.strip())</pre>`],
+
+  ["Запишите три действия при работе с файлом в логическом порядке: открыть, обработать данные, закрыть.",
+`<pre>f = open("data.txt", "w")   # открыть
+f.write("данные")           # обработать
+f.close()                   # закрыть</pre>`],
+
+  ["Разделите на две группы: процедура и функция. Признаки: возвращает значение; выполняет последовательность действий.",
+`<pre>def procedure():
+    print("Действие выполнено")
+
+def function(a, b):
+    return a + b
+
+procedure()
+print(function(2, 3))  # 5</pre>`],
+
+  ["Запишите заголовок простой функции Sum(a, b), возвращающей сумму двух чисел, в словесном виде.",
+`<pre>def Sum(a, b):
+    return a + b
+
+print(Sum(3, 4))  # 7</pre>`],
+
+  ["Для функции F(x)=x*x вычислите F(4).",
+`<pre>def F(x):
+    return x * x
+print(F(4))  # 16</pre>`],
+
+  ["Укажите локальную переменную в примере: глобальная a; внутри процедуры объявлена b.",
+`<pre>a = 10          # глобальная
+
+def proc():
+    b = 20      # локальная
+    print("Локальная b =", b)
+
+proc()
+print("Глобальная a =", a)</pre>`],
+
+  ["Допишите условие остановки для рекурсивного вычисления факториала: если n = ... , вернуть 1.",
+`<pre>def fact(n):
+    if n == 1:
+        return 1
+    return n * fact(n - 1)
+print(fact(5))  # 120</pre>`],
+
+  ["Запишите первые четыре шага уменьшения аргумента при рекурсивном вызове F(4), F(n-1).",
+`<pre>def F(n):
+    print(n, end=" ")
+    if n > 1:
+        F(n - 1)
+F(4)  # 4 3 2 1</pre>`],
+
+  ["Разделите алгоритм 'ввод - вычисление - вывод' на три логических блока и подпишите их.",
+`<pre>x = int(input("Введите число: "))  # ввод
+y = x * x                          # вычисление
+print("Результат:", y)            # вывод</pre>`],
+
+  ["Определите, какая структура используется в фрагменте: 'если условие, то действие 1, иначе действие 2'.",
+`<pre>x = 5
+if x > 0:
+    print("Действие 1")
+else:
+    print("Действие 2")</pre>`],
+
+  ["Определите, какая структура используется в фрагменте: 'повторить действие 10 раз'.",
+`<pre>for _ in range(10):
+    print("Действие")</pre>`],
+
+  ["Разбейте задачу 'рассчитать среднее и вывести результат' на две подпрограммы.",
+`<pre>def calc_average(nums):
+    return sum(nums) / len(nums)
+
+def print_result(value):
+    print("Среднее:", value)
+
+data = [4, 5, 3, 5]
+print_result(calc_average(data))</pre>`],
+
+  ["Предложите имя модуля, в котором хранятся математические функции программы.",
+`<pre># math_functions.py
+def square(x):
+    return x * x
+
+def cube(x):
+    return x ** 3</pre>`],
+
+  ["Укажите правильный порядок: компиляция - компоновка - запуск.",
+`<pre>order = ["компиляция", "компоновка", "запуск"]
+print(" → ".join(order))</pre>`],
+
+  ["Нарисуйте схему указателя: переменная-указатель -> ячейка с числом 25.",
+`<pre>value = 25
+pointer = value
+print("Значение:", pointer, "Адрес (id):", id(pointer))</pre>`],
+
+  ["Для стека, в который по порядку добавили A, B, C, укажите элемент, который будет извлечен первым.",
+`<pre>stack = []
+for x in ["A", "B", "C"]:
+    stack.append(x)
+print(stack.pop())  # C</pre>`],
+
+  ["Нарисуйте схему связанного списка из трех узлов: 1 -> 2 -> 3.",
+`<pre>class Node:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+head = Node(1, Node(2, Node(3)))
+cur = head
+while cur:
+    print(cur.value, end=" -> ")
+    cur = cur.next
+print("None")
+# 1 -> 2 -> 3 -> None</pre>`],
+
+  ["Для объекта 'Автомобиль' запишите два свойства и один метод.",
+`<pre>class Car:
+    def __init__(self, brand, speed):
+        self.brand = brand
+        self.speed = speed
+
+    def drive(self):
+        print(f"{self.brand} едет со скоростью {self.speed} км/ч")
+
+Car("Toyota", 120).drive()</pre>`],
+
+  ["Для класса 'Студент' запишите два возможных свойства.",
+`<pre>class Student:
+    def __init__(self, name, group):
+        self.name = name
+        self.group = group
+
+s = Student("Иванов", "09.02.07-1")
+print(s.name, s.group)</pre>`],
+
+  ["Для класса 'Лампа' запишите один метод, изменяющий состояние объекта.",
+`<pre>class Lamp:
+    def __init__(self):
+        self.is_on = False
+
+    def toggle(self):
+        self.is_on = not self.is_on
+
+lamp = Lamp()
+lamp.toggle()
+print(lamp.is_on)  # True</pre>`],
+
+  ["Укажите, какой принцип ООП описан фразой: новый класс получает свойства и методы существующего класса.",
+`<pre>class Transport:
+    def move(self):
+        print("Транспорт движется")
+
+class Car(Transport):
+    pass
+
+Car().move()  # Транспорт движется</pre>`],
+
+  ["Укажите, какой принцип ООП описан фразой: внутренние данные объекта скрыты и изменяются через его методы.",
+`<pre>class Account:
+    def __init__(self):
+        self.__balance = 0
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+acc = Account()
+acc.deposit(100)
+print(acc.get_balance())  # 100</pre>`],
+
+  ["Нарисуйте простую иерархию классов: Транспорт -> Автомобиль и Велосипед.",
+`<pre>class Transport:
+    pass
+
+class Car(Transport):
+    pass
+
+class Bicycle(Transport):
+    pass
+
+print(Car.__bases__, Bicycle.__bases__)</pre>`],
+
+  ["Для формы приложения перечислите три возможных элемента управления.",
+`<pre>import tkinter as tk
+root = tk.Tk()
+tk.Button(root, text="Кнопка").pack()
+tk.Entry(root).pack()
+tk.Label(root, text="Метка").pack()
+root.destroy()</pre>`],
+
+  ["Сопоставьте компонент и событие: кнопка - щелчок; текстовое поле - изменение текста.",
+`<pre>import tkinter as tk
+root = tk.Tk()
+
+def on_click(event):
+    print("Кнопка нажата")
+
+def on_change(event):
+    print("Текст изменён")
+
+btn = tk.Button(root, text="ОК")
+btn.bind("<Button-1>", on_click)
+
+entry = tk.Entry(root)
+entry.bind("<KeyRelease>", on_change)
+
+root.destroy()</pre>`],
+
+  ["Запишите в двух-трех шагах, что должен сделать обработчик события кнопки 'Очистить'.",
+`<pre>import tkinter as tk
+root = tk.Tk()
+entry = tk.Entry(root)
+entry.pack()
+
+def clear():
+    entry.delete(0, tk.END)
+    print("Поле очищено")
+
+tk.Button(root, text="Очистить", command=clear).pack()
+root.destroy()</pre>`],
+
+  ["Расположите этапы разработки приложения: проектирование, создание интерфейса, программирование, тестирование, отладка.",
+`<pre>stages = ["проектирование", "создание интерфейса", "программирование", "тестирование", "отладка"]
+print(" → ".join(stages))</pre>`]
+];
+
+/* ================== РЕНДЕР ================== */
+
+const container = document.getElementById("practice");
+
+function render(list) {
+  container.innerHTML = "";
+  list.forEach(([q, a], i) => {
+    const num = practice.indexOf([q, a]) + 1; // оригинальный номер
+    const originalIndex = practice.findIndex(item => item[0] === q) + 1;
+    const details = document.createElement("details");
+    details.className = "item";
+    details.innerHTML = `
+      <summary><span class="num">${originalIndex}.</span><span>${q}</span></summary>
+      <div class="answer">${a}</div>
+    `;
+    container.appendChild(details);
+  });
+  if (list.length === 0) {
+    container.innerHTML = "<p style='color:#64748b'>Ничего не найдено.</p>";
+  }
+}
+
+render(practice);
+
+/* Поиск */
+document.getElementById("search").addEventListener("input", (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  if (!q) return render(practice);
+  const filtered = practice.filter(([question, answer]) =>
+    question.toLowerCase().includes(q) || answer.toLowerCase().includes(q)
+  );
+  render(filtered);
+});
+
+/* Развернуть/свернуть */
+document.getElementById("expandAll").addEventListener("click", () => {
+  document.querySelectorAll(".item").forEach(d => d.open = true);
+});
+document.getElementById("collapseAll").addEventListener("click", () => {
+  document.querySelectorAll(".item").forEach(d => d.open = false);
+});
+</script>
+</body>
+</html>
